@@ -1,9 +1,10 @@
-Fasten Up is the minimalist UI data binding framework for <a href="https://unity.com/">Unity</a>.
+# Fasten Up
 
 <span style="font-size: x-large; "> 👷 This package currently in development and not ready for use. </span>
 
-
 ## Usage example
+
+### Usage example
 
 ```csharp
 public partial class MyMediator : MonoBehaviour, IMediator
