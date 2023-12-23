@@ -29,7 +29,7 @@ Supported types:
 ```csharp
 public partial class MyMediator : MonoBehaviour, IMediator
 {
-     private Bindable<string> Text { get; } = new(){ Value = "Hello World!" };
+     private Bindable<string> Text { get; } = new("Hello World!");
 }
 ```
 
@@ -46,7 +46,7 @@ Supported types:
 ```csharp
 public partial class MyMediator : MonoBehaviour, IMediator
 {
-     private Bindable<Color> Color { get; } = new(){ Value = Color.red };
+     private Bindable<Color> Color { get; } = new(Color.red);
 }
 ```
 
@@ -66,7 +66,7 @@ This example shows how to set the `Sprite` by using the path to the sprite asset
 ```csharp
 public partial class MyMediator : MonoBehaviour, IMediator
 {
-     private Bindable<string> Sprite { get; } = new(){ Value = "Sprites/MySprite" };
+     private Bindable<string> Sprite { get; } = new("Sprites/MySprite");
 }
 ```
 
@@ -99,7 +99,7 @@ Supported types:
 
 public partial class MyMediator : MonoBehaviour, IMediator
 {
-    private Bindable<bool> IsVisible { get; } = new(){ Value = true };
+    private Bindable<bool> IsVisible { get; } = new(Value = true);
 }
 ```
 
@@ -167,7 +167,7 @@ and `maxValue` set to `0` and `10`, and whole numbers as the step value.
 ```csharp
 public partial class MyMediator : MonoBehaviour, IMediator
 {
-    private Bindable<Vector2Int> Slider { get; } = new(Value = new Vector2Int(0, 10));
+    private Bindable<Vector2Int> Slider { get; } = new(new Vector2Int(0, 10));
     private Bindable<int> SliderValue { get; } = new();
   
     private void Awake()
@@ -247,7 +247,7 @@ The following example shows how to configure the `Dropdown` component to use the
 ```csharp
 public partial class MyMediator : MonoBehaviour, IMediator
 {
-    private Bindable<string[]> Dropdown { get; } = new(Value = new[] { "Option 1", "Option 2", "Option 3" });
+    private Bindable<string[]> Dropdown { get; } = new(new[] { "Option 1", "Option 2", "Option 3" });
     private Bindable<int> DropdownValue { get; } = new();
   
     private void Awake()
