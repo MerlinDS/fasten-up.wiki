@@ -1,6 +1,15 @@
 ﻿The package contains a set of standard binders for Unity components.
 You can use them to bind your `Bindable` properties to the Unity components.
 
+# Name field
+
+All binders have the `Name` field used to identify the bindable property in the `Mediator`.
+This field is required to be set, otherwise `Binder` will be ignored and error message will be logged during the
+runtime.
+
+If you need the `Binder` to be ignored but do not want to log an error message, you can set the `Name` field to start with
+a `#` character.
+
 # OneWay binders
 
 These binders use the `OneWay` binding and bind a `Bindable<T>` to the Unity component.
@@ -73,6 +82,8 @@ The `VisibilityBinder` controls UI element visibility: enables or disables the `
 `ILayoutElement` (`LayoutGroup`, `LayoutElement`, etc.), or `Canvas` components.
 
 `OnValueChanged` will be invoked when the visibility of the UI element is changed.
+
+> **Note:** Only one `VisibilityBinder` can be used per `GameObject`.
 
 > **Note:** The `VisibilityBinder` does not controls the `GameObject` active state.
 
@@ -301,7 +312,7 @@ The `PointerBinder` binds events of the `IEventSystemHandler` to the `BindableEv
 
 - `no arguments`
 - `BaseEventData` - Event payload associated with events of the `IEventSystemHandler` component.
-See: [BaseEventData](https://docs.unity3d.com/ScriptReference/EventSystems.BaseEventData.html)
+  See: [BaseEventData](https://docs.unity3d.com/ScriptReference/EventSystems.BaseEventData.html)
 
 Below you can find the list of the supported event handler binders.
 
@@ -332,6 +343,7 @@ public partial class MyMediator : MonoBehaviour, IMediator
     }
 }
 ```
+
 > **Note:** Do not forget to dispose the `BindableEvent` when it is no longer needed.
 
 ### PointerEnter
@@ -357,6 +369,9 @@ The `PointerDownBinder` binds events of the `IPointerDownHandler` to the `Bindab
 The `PointerUpBinder` binds events of the `IPointerUpHandler` to the `BindableEvent`.
 
 **Binding Example**: See the `PointerClick` [example](#pointerClick).
+
+> **Note:** The `PointerUpBinder` requires the `PointerDownBinder` to be used in pair, see
+[documentation](https://docs.unity3d.com/Packages/com.unity.ugui@1.0/api/UnityEngine.EventSystems.IPointerUpHandler.html).
 
 ### PointerMove
 

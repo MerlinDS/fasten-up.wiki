@@ -8,7 +8,9 @@ The `Bindable<T>` is a property wrapper that binds property between a `Mediator`
 Key features:
 
 - Provides a `OnValueChanged` event that can be used to subscribe to value changes from the UI elements.
-- The value will be automatically assigned to the UI element when the `Mediator` is attached to the `View`.
+- The value will be automatically assigned to the UI elements when the `Mediator` is attached to the `View`.
+- Provides cross notification between `Binders` - when the value is changed in one `Binder` it will be automatically
+  updated in all other `Binders` that are bound to the same `Bindable`.
 
 See [Binders](Binders.md) for more information about available binder types.
 
@@ -17,7 +19,7 @@ See [Binders](Binders.md) for more information about available binder types.
 ```csharp
 public partial class MyMediator : MonoBehaviour, IMediator
 {
-    private Bindable{string} Text { get; } = new(){ Value = "Hello World!" };
+    private Bindable{string} Text { get; } = new("Hello World!");
 }
 ```
 
